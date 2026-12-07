@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2447">
+<meta name="mobile-web-app-capable" content="yes">
+<title>विसर्गसन्धिः Tutor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#17203a;--mute:#5b6580;--line:#dde2ee;--o:#c25f00;--ob:#fff1e1;--b:#2358b8;--bb:#e6efff;--g:#13794f;--gb:#e2f6ec;--hd:#1b2447;--sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Noto Serif Devanagari','Noto Sans Devanagari','Mangal',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#0b0f1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#0b0f1d;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{background:var(--hd);color:#fff;padding:18px 18px 20px}
+header h1{margin:0;font:700 28px/1.25 var(--serif)}
+header p{margin:2px 0 0;font-size:14px;color:#b9c2e6}
+main{max-width:640px;margin:0 auto;padding:16px 14px 96px}
+.hint{margin:0 2px 12px;font-size:14px;color:var(--mute)}
+.tile{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:12px 14px 12px 18px;border:0;border-radius:16px;text-align:left;font:inherit;color:var(--ink);position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:currentColor}
+.tile .t{flex:1;min-width:0}
+.tile small{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.tile .v{display:block;font:600 22px/1.4 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.tile .ch{font-size:18px;opacity:.7}
+button.tile{cursor:pointer;min-height:68px}
+.tile.o{background:var(--ob);color:var(--o)}
+.tile.b{background:var(--bb);color:var(--b)}
+.tile.g{background:var(--gb);color:var(--g);margin-bottom:16px}
+.tile.g .v{font-size:26px;font-weight:700}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font:600 15px/1.4 var(--sans);color:var(--g)}
+.card p,.item{margin:0 0 10px;font-size:16px}
+.item{display:flex;gap:10px}
+.item .n{flex:none;width:24px;height:24px;margin-top:4px;border-radius:50%;background:var(--gb);color:var(--g);font:600 13px/24px var(--sans);text-align:center}
+.ex .item span:last-child,.ex p{font-family:var(--serif);font-size:18px;line-height:1.75}
+.card>:last-child{margin-bottom:0}
+details.card summary{font:600 19px/1.5 var(--serif);cursor:pointer;color:var(--g);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.card summary::after{content:"▾";opacity:.7}
+details.card[open] summary::after{content:"▴"}
+details.card[open] summary{margin-bottom:10px}
+details h3{margin:12px 0 4px;font:600 14px/1.4 var(--sans);color:var(--mute)}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 0;border:0;background:none;font:600 15px/1.2 var(--sans);color:var(--mute);cursor:pointer;min-height:52px}
+nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(8,12,24,.55);display:none}
+.scrim.on{display:block}
+.sheet{position:absolute;inset:auto 0 0;max-height:78%;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h2{margin:0 4px 12px;font:600 16px/1.4 var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:0 0 auto;min-height:48px;padding:8px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 19px/1.4 var(--serif);cursor:pointer;text-align:left}
+.chip.long{flex:1 1 100%}
+.chip[aria-pressed="true"]{border-color:currentColor;background:var(--ob);color:var(--o)}
+.sheet.b .chip[aria-pressed="true"]{background:var(--bb);color:var(--b)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>विसर्गसन्धिः</h1>
+  <p>Tutor: types, rules and examples</p>
+</header>
+<main>
+  <section id="tutor">
+    <p class="hint">Tap the orange and blue tiles to choose the letters. The sandhi, rule and examples appear below.</p>
+    <button class="tile o" id="tA" aria-haspopup="dialog"><span class="t"><small>पूर्ववर्णः</small><span class="v" id="vA"></span></span><span class="ch" aria-hidden="true">▾</span></button>
+    <button class="tile b" id="tB" aria-haspopup="dialog"><span class="t"><small>परवर्णः</small><span class="v" id="vB"></span></span><span class="ch" aria-hidden="true">▾</span></button>
+    <div class="tile g" role="status"><span class="t"><small>सन्धिः</small><span class="v" id="vR"></span></span></div>
+    <div class="card" id="rule"><h2>नियमः  Rule</h2><div id="ruleBody"></div></div>
+    <div class="card ex" id="ex"><h2>उदाहरणानि  Examples</h2><div id="exBody"></div></div>
+  </section>
+  <section id="rules" hidden></section>
+</main>
+<nav role="tablist">
+  <button role="tab" id="nT" aria-selected="true">Tutor</button>
+  <button role="tab" id="nR" aria-selected="false">All rules</button>
+</nav>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh"></h2><div class="chips" id="chips"></div></div></div>
+<script>
+const D={"rows":["अः","आः","सः","एषः","इः","ईः","उः","ऊः","ऋः","ॠः","ऌः","एः","ऐः","ओः","औः","अव्ययम्","सम्बोधन प्रथमा– एक. – ऋकारान्तः शब्दः"],"cols":["अ","आ","इ","ई","उ","ऊ","ऋ","ॠ","ऌ","ए","ऐ","ओ","औ","मृदु व्यञ्जनानि","क्,ख् (कर्कष)","च्,छ्,श् (कर्कष)","ट्,ठ्,ष् (कर्कष)","त्,थ्,स् (कर्कष)","प्,फ् (कर्कष)","र्","क्ष्"],"grid":[[0,2,2,2,2,2,2,2,2,2,2,2,2,1,4,5,6,7,8,1,11],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,5,6,7,8,2,11],[0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,11],[0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,5,6,7,8,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,10,10,10,10,10,9,11],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,10,10,10,10,10,10,11]],"rules":[{"n":"उकारादेशः उ–ओ–ऽ","r":["(1). विसर्गस्य स्थाने उकारः आदेशः When a विसर्गः is preceded by ह्रस्व अकारः and followed by ह्रस्व अकारः then विसर्गः is replaced by उकारः। उ – ओ – ऽ ( ie उकारादेश+गुण+पू्र्वरूपसन्धिः)।"],"e":["1. रामः+अगच्छत्= राम+ उ +अगच्छत्= रामोऽगच्छत् ।","2. कृष्णः+अवति = कृष्ण +उ +अवति = कृष्णोऽवति।","3.सः+अपि= स+उ+अपि= सोऽपि.","4.एषः+अवदत्= एष+उ+अवदत्= एषोऽवदत्।"]},{"n":"उकारादेशः उ–ओ","r":["(2). विसर्गस्य स्थाने उकारः आदेशः When a विसर्गः is preceded by अ and followed by a मृदुव्यञ्जनम् then विसर्गः is replaced by उकारः। उ – ओ (ie उकारादेश+गुणसन्धिः)"],"e":["1.बालः+हसति= बाल+उ+ हसति= बालो हसति ।","2.नन्दनः+ददाति = नन्दन+उ +ददाति = नन्दनो ददाति।","3.मनः + हरः = मन उ हर = मनो हरः।","4.पयः+धरः= पयोधरः।"]},{"n":"विसर्गस्य लोपः","r":["विसर्गः disappears (लोपः) when:","1. विसर्गः is preceded by आ and is followed by any स्वरः or मृदुव्यञ्जनम्.","2. विसर्गः is preceded by अ and is followed by any स्वरः except अ.","3. विसर्गः is preceded by स / एष & is followed by any स्वरः (except अ) or any  व्यञ्जनम् (मृदु or कर्कष).","Note: No further Swara Sandhi should be done."],"e":["1. रामः+आगच्छति = राम आगच्छति  ।","2. लताः+एधन्ते = लता एधन्ते।  ताः+गच्छन्ति = ता गच्छन्ति।","3. सः + आगच्छति = स आगच्छति।","4.एषः + याति = एष याति।","5.सः+तत्र=स तत्र।","Note: No further Swara Sandhi should be done."]},{"n":"रेफादेशः","r":["1. When विसर्गः is preceded by a स्वरः except अ,आ, and is followed by any स्वरः or मृदुव्यञ्जनम्, विसर्गः is replaced with रेफः ie र् gets  Adesha.","2. अव्ययम् with  विसर्गः + स्वराः/मृदुव्यञ्जनानि= र् (रेफः) ।","3. ऋकारान्त–शब्दस्य एकवचन –  सम्बोधनसम्बन्दी विसर्गः + स्वराः/मृदुव्यञ्जनानि= र् (रेफः)। ।"],"e":["1. मुनिः+आगतः= मुनि+र्+आगतः= मुनिरागतः –– एतैः+भक्षितम्= एतै+र्+भक्षितम्= एतैर्भक्षितम्।","2.   पुनः+अत्र= पुन+र्+अत्र=  पुनरत्र ।","3.  हे पितः+अत्र= हे पित+र्+अत्र = हे पितरत्र ।"]},{"n":"जिह्वामूलीयः","r":["Instead of विसर्गः a 'ह्' sound is pronounced."],"e":["1. बालः+करोति = बाल करोति / बालः करोति (optional)।","2. तरुणः+खनति= तरुण खनति / तरुणः खनति (optional)।"]},{"n":"सकारादेशः–श्","r":["When विसर्गः is preceded by any स्वरः & followed by  कर्कष व्यञ्जनम्  च्/छ्/श् the विसर्गः changes to स् and then to श् ।"],"e":["1. रामः+च= राम+स्+च =राम+श्+च= रामश्च।","2.आः+चर्यः= आ+स्+चर्यः= आ+श्+चर्यः= आश्चर्यः।","3.कृष्णः+छात्रः= कृष्ण+स्+छात्रः= कृष्ण+श्+छात्रः= कृष्णश्छात्रः।","4.हरिः+शेते= हरि+स्+शेते =हरि+श्+शेते= हरिश्शेते।"]},{"n":"सकारादेशः–ष्","r":["When विसर्गः is preceded by any स्वरः & followed by  कर्कष व्यञ्जनम्  ट्/ठ्/ष् the विसर्गः changes to स् and then to ष् ।"],"e":["1. धनुः+टङ्कार = धनु+स्+टङ्कार= धनु+ष्+टङ्कारः=  धनुष्टङ्कार।","2.ततः+ठकारः= तत+स्+ठकारः= तत+ष्+ठकारः= ततष्ठकारः।","3.नृपः+षष्ठः= नृप+स्+षष्ठः= नृप+ष्+षष्ठः= नृपष्षष्ठः।"]},{"n":"सकारादेशः–स्","r":["When विसर्गः is preceded by any स्वरः & followed by  कर्कष व्यञ्जनम्  त्/थ्/स् the विसर्गः changes to स्  ।"],"e":["1. इतः+ततः= इत+स्+ततः = इतस्ततः।","2. दुः+थकारः = दु+स्+थकारः= दुस्थकारः ।","3. निः+सन्देहः= नि+स्+सन्देहः= निस्सन्देहः।"]},{"n":"उपध्मानीयः","r":["Instead of विसर्गः a ‘f’ sound is pronounced ."],"e":["1. बालः+पिबति= बाल पिबति / बालः पिबति (optional)।","2. वृक्षः+फलति= वृक्ष फलति / वृक्षः फलति (optional)।"]},{"n":"ः लोपः + पूर्वस्वर धीर्गः","r":["Visarga disappears (लोपः) & the previous  (ह्रस्व) स्वरः gets elongated (धीर्गः)।"],"e":["1. कविः + रचयति = कवी रचयति।","2. गुरुः+राजते= गुरू राजते।","3. पुनः+रमते = पुना रमते (derived अव्ययम्)"]},{"n":"नास्ति","r":["No action takes place in विसर्गसन्धिः।"],"e":[]},{"n":"विसर्गः (ः) IS A MUST.","r":["विसर्गः (ः) before क्ष् is a MUST."],"e":[]}]};
+const $=id=>document.getElementById(id);
+const S={a:D.rows.indexOf('अव्ययम्'),b:0,pick:null};
+if(S.a<0)S.a=0;
+try{const x=JSON.parse(localStorage.getItem('vst')||'null');if(x&&D.rows[x.a]!==undefined&&D.cols[x.b]!==undefined){S.a=x.a;S.b=x.b}}catch(e){}
+const save=()=>{try{localStorage.setItem('vst',JSON.stringify({a:S.a,b:S.b}))}catch(e){}};
+function items(box,list,ordered){
+  box.textContent='';
+  list.forEach(t=>{
+    const m=/^(\d+)\.\s*([\s\S]*)$/.exec(t);
+    if(m){const d=document.createElement('div');d.className='item';
+      const n=document.createElement('span');n.className='n';n.textContent=m[1];
+      const s=document.createElement('span');s.textContent=m[2];d.append(n,s);box.append(d)}
+    else{const p=document.createElement('p');p.textContent=t;box.append(p)}
+  });
+}
+function render(){
+  $('vA').textContent=D.rows[S.a];
+  $('vB').textContent=D.cols[S.b];
+  const r=D.rules[D.grid[S.a][S.b]];
+  $('vR').textContent=r?r.n:'—';
+  items($('ruleBody'),r?r.r:[]);
+  $('rule').hidden=!r||!r.r.length;
+  items($('exBody'),r?r.e:[]);
+  $('ex').hidden=!r||!r.e.length;
+}
+function openSheet(kind){
+  S.pick=kind;
+  const list=kind==='a'?D.rows:D.cols,cur=kind==='a'?S.a:S.b;
+  $('sh').textContent=kind==='a'?'पूर्ववर्णः  Choose the first letter':'परवर्णः  Choose the second letter';
+  $('sheet').className='sheet '+kind;
+  const c=$('chips');c.textContent='';
+  list.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='chip'+(t.length>12?' long':'');
+    b.textContent=t;b.setAttribute('aria-pressed',String(i===cur));
+    b.onclick=()=>{S[kind]=i;save();closeSheet();render()};
+    c.append(b);
+  });
+  $('scrim').classList.add('on');
+  const sel=c.querySelector('[aria-pressed="true"]');if(sel){sel.focus({preventScroll:true});sel.scrollIntoView({block:'center'})}
+}
+function closeSheet(){
+  $('scrim').classList.remove('on');
+  const t=S.pick==='a'?$('tA'):$('tB');if(t)t.focus({preventScroll:true});
+}
+$('tA').onclick=()=>openSheet('a');
+$('tB').onclick=()=>openSheet('b');
+$('scrim').onclick=e=>{if(e.target===$('scrim'))closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+// All rules view
+(function(){
+  const box=$('rules');
+  D.rules.forEach((r,i)=>{
+    const d=document.createElement('details');d.className='card';
+    const s=document.createElement('summary');s.textContent=r.n;d.append(s);
+    if(r.r.length){const h=document.createElement('h3');h.textContent='नियमः  Rule';const b=document.createElement('div');items(b,r.r);d.append(h,b)}
+    if(r.e.length){const h=document.createElement('h3');h.textContent='उदाहरणानि  Examples';const b=document.createElement('div');b.className='ex';items(b,r.e);d.append(h,b)}
+    box.append(d);
+  });
+})();
+function tab(t){
+  $('tutor').hidden=t!=='T';$('rules').hidden=t!=='R';
+  $('nT').setAttribute('aria-selected',String(t==='T'));
+  $('nR').setAttribute('aria-selected',String(t==='R'));
+  window.scrollTo(0,0);
+}
+$('nT').onclick=()=>tab('T');
+$('nR').onclick=()=>tab('R');
+render();
+</script>
+</body>
+</html>
