@@ -59,6 +59,7 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
 .chip.long{flex:1 1 100%}
 .chip[aria-pressed="true"]{border-color:currentColor;background:var(--ob);color:var(--o)}
 .sheet.b .chip[aria-pressed="true"]{background:var(--bb);color:var(--b)}
+.help ol,.help ul{margin:0;padding-left:22px}.help li{margin:0 0 8px}.help li:last-child{margin:0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -77,10 +78,33 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
     <div class="card ex" id="ex"><h2>उदाहरणानि  Examples</h2><div id="exBody"></div></div>
   </section>
   <section id="rules" hidden></section>
+  <section id="help" class="help" hidden>
+    <div class="card"><h2>How to use the Tutor</h2>
+      <ol>
+        <li>Tap the <b>orange tile</b> and choose the first letter (पूर्ववर्णः).</li>
+        <li>Tap the <b>blue tile</b> and choose the second letter (परवर्णः).</li>
+        <li>The <b>green tile</b> shows the sandhi (सन्धिः).</li>
+        <li>The rule (नियमः) and examples (उदाहरणानि) appear just below it.</li>
+        <li>Change either letter at any time to try another combination.</li>
+      </ol>
+    </div>
+    <div class="card"><h2>All rules tab</h2>
+      <p>Tap <b>All rules</b> at the bottom to see all 12 sandhi types. Tap any name to open its rule and examples, and tap it again to close it.</p>
+    </div>
+    <div class="card"><h2>Keep it on your phone (Android)</h2>
+      <ol>
+        <li>Open this page in <b>Chrome</b>.</li>
+        <li>Tap the <b>⋮</b> menu at the top right.</li>
+        <li>Tap <b>Add to Home screen</b>, then <b>Add</b>.</li>
+        <li>Open it from the new icon like any other app. It needs internet to open.</li>
+      </ol>
+    </div>
+  </section>
 </main>
 <nav role="tablist">
   <button role="tab" id="nT" aria-selected="true">Tutor</button>
   <button role="tab" id="nR" aria-selected="false">All rules</button>
+  <button role="tab" id="nH" aria-selected="false">How to use</button>
 </nav>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh"></h2><div class="chips" id="chips"></div></div></div>
 <script>
@@ -144,13 +168,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   });
 })();
 function tab(t){
-  $('tutor').hidden=t!=='T';$('rules').hidden=t!=='R';
+  $('tutor').hidden=t!=='T';$('rules').hidden=t!=='R';$('help').hidden=t!=='H';
   $('nT').setAttribute('aria-selected',String(t==='T'));
   $('nR').setAttribute('aria-selected',String(t==='R'));
+  $('nH').setAttribute('aria-selected',String(t==='H'));
   window.scrollTo(0,0);
 }
 $('nT').onclick=()=>tab('T');
 $('nR').onclick=()=>tab('R');
+$('nH').onclick=()=>tab('H');
 render();
 </script>
 </body>
