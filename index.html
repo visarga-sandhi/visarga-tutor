@@ -8,9 +8,9 @@
 <title>विसर्गसन्धिः Tutor</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <style>
-:root{--bg:#f3f5fa;--card:#fff;--ink:#17203a;--mute:#5b6580;--line:#dde2ee;--o:#c25f00;--ob:#fff1e1;--b:#2358b8;--bb:#e6efff;--g:#13794f;--gb:#e2f6ec;--hd:#980718;--rule:#8b1a2b;--exc:#12307c;--sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Noto Serif Devanagari','Noto Sans Devanagari','Mangal',serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#112a69;--rule:#ff8d98;--exc:#93b6ff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#112a69;--rule:#ff8d98;--exc:#93b6ff;color-scheme:dark}
+:root{--bg:#f3f5fa;--card:#fff;--ink:#17203a;--mute:#5b6580;--line:#dde2ee;--o:#c25f00;--ob:#fff1e1;--b:#2358b8;--bb:#e6efff;--g:#13794f;--gb:#e2f6ec;--hd:#980718;--rule:#8b1a2b;--exc:#12307c;--bad:#b3261e;--badb:#fdeceb;--btxt:#fff;--sans:'Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Noto Serif Devanagari','Noto Sans Devanagari','Mangal',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#112a69;--rule:#ff8d98;--exc:#93b6ff;--bad:#ff8d88;--badb:#3a1a1c;--btxt:#08140e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1320;--card:#181d2e;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2a3150;--o:#f59a3c;--ob:#2c2214;--b:#7aa8ff;--bb:#16233f;--g:#4cc790;--gb:#12291f;--hd:#112a69;--rule:#ff8d98;--exc:#93b6ff;--bad:#ff8d88;--badb:#3a1a1c;--btxt:#08140e;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -62,6 +62,19 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
 .chip[aria-pressed="true"]{border-color:currentColor;background:var(--ob);color:var(--o)}
 .sheet.b .chip[aria-pressed="true"]{background:var(--bb);color:var(--b)}
 .help ol,.help ul{margin:0;padding-left:22px}.help li{margin:0 0 8px}.help li:last-child{margin:0}
+.q-top{display:flex;justify-content:space-between;margin:0 2px 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;background:var(--g)}
+.opt{display:block;width:100%;margin:0 0 10px;padding:12px 14px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 19px/1.45 var(--serif);cursor:pointer;min-height:56px}
+.opt.ok{border-color:var(--g);background:var(--gb);color:var(--g)}
+.opt.no{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.opt:disabled{cursor:default}
+.btn{display:block;width:100%;margin:10px 0 0;padding:14px;border:0;border-radius:14px;background:var(--g);color:var(--btxt);font:600 17px/1.3 var(--sans);cursor:pointer;min-height:52px}
+.btn.alt{background:var(--card);color:var(--g);border:1.5px solid var(--g)}
+.fb{font-weight:600;margin:4px 2px 2px}
+.score{font:700 46px/1.3 var(--serif);color:var(--g)}
+.miss{font-family:var(--serif);font-size:18px}
+#quiz .card{margin-top:12px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -74,7 +87,7 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
 </header>
 <main>
   <section id="tutor">
-    <p class="hint">Tap the orange and blue tiles to choose the letters. The Sandhi, Rules and examples appear below. (Pl. Scroll Down to view them)</p>
+    <p class="hint">Tap the orange and blue tiles to choose the letters. The Sandhi, Rules & Examples appear below. (Scroll Down to view.) </p>
     <button class="tile o" id="tA" aria-haspopup="dialog"><span class="t"><small data-lab="0"></small><span class="v" id="vA"></span></span><span class="ch" aria-hidden="true">▾</span></button>
     <button class="tile b" id="tB" aria-haspopup="dialog"><span class="t"><small data-lab="1"></small><span class="v" id="vB"></span></span><span class="ch" aria-hidden="true">▾</span></button>
     <div class="tile g" role="status"><span class="t"><small>सन्धिः</small><span class="v" id="vR"></span></span></div>
@@ -82,6 +95,7 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
     <div class="card ex" id="ex"><h2>उदाहरणानि  Examples</h2><div id="exBody"></div></div>
   </section>
   <section id="rules" hidden></section>
+  <section id="quiz" hidden></section>
   <section id="help" class="help" hidden>
     <div class="card"><h2>How to use the Tutor</h2>
       <ol>
@@ -94,6 +108,9 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
     </div>
     <div class="card"><h2>All rules tab</h2>
       <p>Tap <b>All rules</b> at the bottom to see all 12 sandhi types. Tap any name to open its rule and examples, and tap it again to close it.</p>
+    </div>
+    <div class="card"><h2>Quiz tab</h2>
+      <p>Tap <b>Quiz</b> to test yourself. You see two letters and choose the correct sandhi from four answers. After each answer the rule and examples appear, and at the end you see your score and the ones to revise. You can then continue with 10 or 5 more questions, or go back to the Tutor.</p>
     </div>
     <div class="card"><h2>Keep it on your phone (Android)</h2>
       <ol>
@@ -108,6 +125,7 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
 <nav role="tablist">
   <button role="tab" id="nT" aria-selected="true">Tutor</button>
   <button role="tab" id="nR" aria-selected="false">All rules</button>
+  <button role="tab" id="nQ" aria-selected="false">Quiz</button>
   <button role="tab" id="nH" aria-selected="false">How to use</button>
 </nav>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh"></h2><div class="chips" id="chips"></div></div></div>
@@ -172,15 +190,82 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
     box.append(d);
   });
 })();
+// ---- Quiz ----
+const Q={n:10,list:[],i:0,score:0,miss:[],answered:false};
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function buildQuiz(n){
+  Q.n=n;Q.i=0;Q.score=0;Q.miss=[];Q.answered=false;Q.list=[];
+  const by=D.rules.map(()=>[]);
+  D.grid.forEach((row,a)=>row.forEach((r,b)=>{if(r>=0)by[r].push([a,b])}));
+  const ids=[];by.forEach((c,i)=>{if(c.length)ids.push(i)});
+  const pool=shuffle(ids.slice());
+  for(let k=0;k<n;k++){
+    const r=pool[k%pool.length],c=by[r][rnd(by[r].length)];
+    const others=shuffle(ids.filter(x=>x!==r)).slice(0,3);
+    Q.list.push({a:c[0],b:c[1],r:r,opts:shuffle([r].concat(others))});
+  }
+}
+function qTile(cls,lab,val){const d=h('div','tile '+cls),t=h('span','t');t.append(h('small',null,lab),h('span','v',val));d.append(t);return d}
+function renderStart(){
+  const box=$('quiz');box.textContent='';
+  const c=h('div','card');c.append(h('h2',null,'Practice quiz'),h('p',null,'You will see two letters. Choose the correct sandhi from four answers. After each answer the rule and examples appear.'));
+  box.append(c);
+  [[10,'Start quiz: 10 questions'],[5,'Quick round: 5 questions']].forEach((x,i)=>{const b=h('button',i?'btn alt':'btn',x[1]);b.onclick=()=>{buildQuiz(x[0]);renderQ()};box.append(b)});
+}
+function renderQ(){
+  const box=$('quiz');box.textContent='';
+  const q=Q.list[Q.i];Q.answered=false;
+  const top=h('div','q-top');top.append(h('span',null,'Question '+(Q.i+1)+' of '+Q.n),h('span',null,'Score: '+Q.score));
+  const bar=h('div','bar'),fill=h('i');fill.style.width=(Q.i/Q.n*100)+'%';bar.append(fill);
+  box.append(top,bar,qTile('o',D.lab[0],D.rows[q.a]),qTile('b',D.lab[1],D.cols[q.b]),h('p','hint','सन्धिः  Choose the correct sandhi'));
+  const wrap=h('div');
+  q.opts.forEach(r=>{const b=h('button','opt',D.rules[r].n);b.onclick=()=>answer(b,r,wrap);wrap.append(b)});
+  const fb=h('div');fb.id='qfb';fb.setAttribute('aria-live','polite');
+  box.append(wrap,fb);window.scrollTo(0,0);
+}
+function answer(btn,r,wrap){
+  if(Q.answered)return;Q.answered=true;
+  const q=Q.list[Q.i],ok=r===q.r;
+  if(ok)Q.score++;else Q.miss.push(q);
+  [].forEach.call(wrap.children,(b,i)=>{b.disabled=true;if(q.opts[i]===q.r)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
+  const fb=$('qfb');fb.textContent='';
+  const msg=h('p','fb',ok?'Correct!':'Not quite. The correct answer is shown in green.');msg.style.color=ok?'var(--g)':'var(--bad)';
+  const last=Q.i===Q.n-1,nx=h('button','btn',last?'See my score':'Next question');
+  nx.onclick=()=>{if(last)renderEnd();else{Q.i++;renderQ()}};
+  fb.append(msg,nx);
+  const R=D.rules[q.r];
+  if(R.r.length){const c=h('div','card');c.append(h('h2',null,'नियमः  Rule'));const b=h('div','rl');items(b,R.r);c.append(b);fb.append(c)}
+  if(R.e.length){const c=h('div','card ex');c.append(h('h2',null,'उदाहरणानि  Examples'));const b=h('div');items(b,R.e);c.append(b);fb.append(c)}
+}
+function renderEnd(){
+  const box=$('quiz');box.textContent='';
+  const pct=Q.score/Q.n,c=h('div','card');c.style.textAlign='center';
+  c.append(h('h2',null,'Your score'),h('div','score',Q.score+' / '+Q.n),
+    h('p',null,pct===1?'Excellent! Every answer was correct.':pct>=.7?'Well done!':pct>=.4?'Good effort. Revise the rules and try again.':'Keep practising. Open All rules and try again.'));
+  box.append(c);
+  if(Q.miss.length){
+    const m=h('div','card');m.append(h('h2',null,'To revise'));
+    Q.miss.forEach(q=>{const p=h('p','miss');p.append(h('b',null,D.rows[q.a]+'  +  '+D.cols[q.b]),document.createTextNode('  →  '+D.rules[q.r].n));m.append(p)});
+    box.append(m);
+  }
+  [[10,'Continue: 10 questions'],[5,'Continue: quick round of 5']].forEach(x=>{const b=h('button',x[0]===Q.n?'btn':'btn alt',x[1]);b.onclick=()=>{buildQuiz(x[0]);renderQ()};box.append(b)});
+  const tu=h('button','btn alt','Back to Tutor');tu.onclick=()=>{Q.list=[];tab('T')};box.append(tu);
+  window.scrollTo(0,0);
+}
 function tab(t){
-  $('tutor').hidden=t!=='T';$('rules').hidden=t!=='R';$('help').hidden=t!=='H';
+  $('tutor').hidden=t!=='T';$('rules').hidden=t!=='R';$('quiz').hidden=t!=='Q';$('help').hidden=t!=='H';
+  if(t==='Q'&&!Q.list.length)renderStart();
   $('nT').setAttribute('aria-selected',String(t==='T'));
   $('nR').setAttribute('aria-selected',String(t==='R'));
+  $('nQ').setAttribute('aria-selected',String(t==='Q'));
   $('nH').setAttribute('aria-selected',String(t==='H'));
   window.scrollTo(0,0);
 }
 $('nT').onclick=()=>tab('T');
 $('nR').onclick=()=>tab('R');
+$('nQ').onclick=()=>tab('Q');
 $('nH').onclick=()=>tab('H');
 render();
 </script>
