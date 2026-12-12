@@ -62,7 +62,10 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
 .chip[aria-pressed="true"]{border-color:currentColor;background:var(--ob);color:var(--o)}
 .sheet.b .chip[aria-pressed="true"]{background:var(--bb);color:var(--b)}
 .help ol,.help ul{margin:0;padding-left:22px}.help li{margin:0 0 8px}.help li:last-child{margin:0}
-.q-top{display:flex;justify-content:space-between;margin:0 2px 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.q-top{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.q-left{display:flex;align-items:center;gap:10px}
+.q-back{min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 14px/1.2 var(--sans);cursor:pointer}
+.q-back.warn{border-color:var(--bad);background:var(--badb);color:var(--bad)}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 14px}
 .bar i{display:block;height:100%;background:var(--g)}
 .opt{display:block;width:100%;margin:0 0 10px;padding:12px 14px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 19px/1.45 var(--serif);cursor:pointer;min-height:56px}
@@ -110,7 +113,7 @@ nav button[aria-selected="true"]{color:var(--g);box-shadow:inset 0 3px 0 var(--g
       <p>Tap <b>All rules</b> at the bottom to see all 12 sandhi types. Tap any name to open its rule and examples, and tap it again to close it.</p>
     </div>
     <div class="card"><h2>Quiz tab</h2>
-      <p>Tap <b>Quiz</b> to test yourself. You see two letters and choose the correct sandhi from four answers. After each answer the rule and examples appear, and at the end you see your score and the ones to revise. You can then continue with 10 or 5 more questions, or go back to the Tutor.</p>
+      <p>Tap <b>Quiz</b> to test yourself. You see two letters and choose the correct sandhi from four answers. After each answer the rule and examples appear, and at the end you see your score and the ones to revise. You can then continue with 10 or 5 more questions, or go back to the Tutor. Tap <b>Back</b> at the top at any time to leave a quiz and see your score so far.</p>
     </div>
     <div class="card"><h2>Keep it on your phone (Android)</h2>
       <ol>
@@ -213,11 +216,23 @@ function renderStart(){
   const c=h('div','card');c.append(h('h2',null,'Practice quiz'),h('p',null,'You will see two letters. Choose the correct sandhi from four answers. After each answer the rule and examples appear.'));
   box.append(c);
   [[10,'Start quiz: 10 questions'],[5,'Quick round: 5 questions']].forEach((x,i)=>{const b=h('button',i?'btn alt':'btn',x[1]);b.onclick=()=>{buildQuiz(x[0]);renderQ()};box.append(b)});
+  const tu=h('button','btn alt','Back to Tutor');tu.onclick=()=>{Q.list=[];tab('T')};box.append(tu);
+}
+let backTimer=null;
+function quizBack(btn){
+  const done=Q.i+(Q.answered?1:0);
+  if(done===0){clearTimeout(backTimer);Q.list=[];renderStart();window.scrollTo(0,0);return}
+  if(btn.classList.contains('warn')){clearTimeout(backTimer);renderEnd(true);return}
+  btn.classList.add('warn');btn.textContent='Exit? Tap again';
+  clearTimeout(backTimer);backTimer=setTimeout(()=>{btn.classList.remove('warn');btn.textContent='← Back'},3000);
 }
 function renderQ(){
   const box=$('quiz');box.textContent='';
   const q=Q.list[Q.i];Q.answered=false;
-  const top=h('div','q-top');top.append(h('span',null,'Question '+(Q.i+1)+' of '+Q.n),h('span',null,'Score: '+Q.score));
+  const top=h('div','q-top'),left=h('div','q-left'),back=h('button','q-back','← Back');
+  back.onclick=()=>quizBack(back);
+  left.append(back,h('span',null,'Question '+(Q.i+1)+' of '+Q.n));
+  top.append(left,h('span',null,'Score: '+Q.score));
   const bar=h('div','bar'),fill=h('i');fill.style.width=(Q.i/Q.n*100)+'%';bar.append(fill);
   box.append(top,bar,qTile('o',D.lab[0],D.rows[q.a]),qTile('b',D.lab[1],D.cols[q.b]),h('p','hint','सन्धिः  Choose the correct sandhi'));
   const wrap=h('div');
@@ -239,11 +254,11 @@ function answer(btn,r,wrap){
   if(R.r.length){const c=h('div','card');c.append(h('h2',null,'नियमः  Rule'));const b=h('div','rl');items(b,R.r);c.append(b);fb.append(c)}
   if(R.e.length){const c=h('div','card ex');c.append(h('h2',null,'उदाहरणानि  Examples'));const b=h('div');items(b,R.e);c.append(b);fb.append(c)}
 }
-function renderEnd(){
+function renderEnd(part){
   const box=$('quiz');box.textContent='';
-  const pct=Q.score/Q.n,c=h('div','card');c.style.textAlign='center';
-  c.append(h('h2',null,'Your score'),h('div','score',Q.score+' / '+Q.n),
-    h('p',null,pct===1?'Excellent! Every answer was correct.':pct>=.7?'Well done!':pct>=.4?'Good effort. Revise the rules and try again.':'Keep practising. Open All rules and try again.'));
+  const tot=part?Q.i+(Q.answered?1:0):Q.n,pct=Q.score/tot,c=h('div','card');c.style.textAlign='center';
+  c.append(h('h2',null,part?'Your score so far':'Your score'),h('div','score',Q.score+' / '+tot),
+    h('p',null,(part?'You answered '+tot+' of '+Q.n+' questions. ':'')+(pct===1?'Excellent! Every answer was correct.':pct>=.7?'Well done!':pct>=.4?'Good effort. Revise the rules and try again.':'Keep practising. Open All rules and try again.')));
   box.append(c);
   if(Q.miss.length){
     const m=h('div','card');m.append(h('h2',null,'To revise'));
